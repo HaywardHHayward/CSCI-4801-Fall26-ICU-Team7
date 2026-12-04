@@ -62,4 +62,8 @@ replay_pid*
 *.iml
 *.ipr
 
-out/
+target
+
+sample_captures
+sample_usb
+icu.db
