@@ -79,7 +79,7 @@ public class ZipService {
             String firstName = parts[1].trim();
             String lastName = parts[2].trim();
             String email = parts[3].trim();
-            String section = "";
+            String section = parts[4].trim();
 
             String refPhotoPath = locateReferencePhoto(studentId);
             Student student = new Student(studentId, firstName, lastName, email, section, refPhotoPath);
