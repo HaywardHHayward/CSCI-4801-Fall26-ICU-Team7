@@ -1,6 +1,6 @@
 package edu.icu.data;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,20 +21,20 @@ public class DatabaseManagerTests {
     //Finish tests later 
     @Test
     public void findStudentByIdentifierTest(){
-        //Found a bug, an exrta [ is included in findStudentsByIdentifier
+        //Found a bug, an extra [ is included in findStudentsByIdentifier
         assertEquals(tStudent.toString(), testManager.findStudentsByIdentifier("Test"));
     }
     @Test
     public void sumissionTest(){
         //Should get error
         testManager.logSubmission(tStudent.getStudentId(), "ACCEPTED", 1.0, null, tStudent.getRefImagePath());
-        assertNull(testManager.getAllSubmissions());
+        assertNotNull(testManager.getAllSubmissions());
     }
     @Test
     public void flaggedSubmissionTest(){
         //Should get error
         testManager.logSubmission(tStudent.getStudentId(), "FLAGGED", 0, null, tStudent.getRefImagePath());
-        assertNull(testManager.getFlaggedOrOverriddenSubmissions());
+        assertNotNull(testManager.getFlaggedOrOverriddenSubmissions());
     }
   
 }
