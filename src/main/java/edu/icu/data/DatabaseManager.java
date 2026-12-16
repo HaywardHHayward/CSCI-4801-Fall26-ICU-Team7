@@ -83,6 +83,9 @@ public class DatabaseManager {
     public List<Student> findStudentsByIdentifier(String query) {
         List<Student> results = new ArrayList<>();
         String trimmed = (query == null) ? "" : query.trim();
+        if (trimmed.isEmpty()) {
+            return results;
+        }
 
         String sql = """
             SELECT student_id, first_name, last_name, email, section, ref_image_path
@@ -117,9 +120,9 @@ public class DatabaseManager {
             throw new RuntimeException("Error querying student records: " + e.getMessage(), e);
         }
 
-        if (results.isEmpty()) {
-            results.add(new Student("0000", "Default", "Student", "unassigned@university.edu", "GEN-000", ""));
-        }
+        // if (results.isEmpty()) {
+        //     results.add(new Student("0000", "Default", "Student", "unassigned@university.edu", "GEN-000", ""));
+        // }
 
         return results;
     }

@@ -68,7 +68,11 @@ public class Main {
 
     private static void handleStudentIntake(Scanner scanner, DatabaseManager db, ImageMatchService matchService) {
         System.out.print("Enter ANY single student identifier (ID, First Name, Last Name, or Email): ");
-        String query = scanner.nextLine();
+        String query = scanner.nextLine().trim();
+        if (query.isEmpty()) {
+            System.out.println("INVALID LOOKUP: Please enter a student identifier.");
+            return;
+        }
 
         List<Student> matches = db.findStudentsByIdentifier(query);
         if (matches.isEmpty()) {
