@@ -67,17 +67,22 @@ public class Main {
     }
 
     private static void handleStudentIntake(Scanner scanner, DatabaseManager db, ImageMatchService matchService) {
-        System.out.print("Enter ANY single student identifier (ID, First Name, Last Name, or Email): ");
-        String query = scanner.nextLine().trim();
-        if (query.isEmpty()) {
-            System.out.println("INVALID LOOKUP: Please enter a student identifier.");
-            return;
-        }
+        List<Student> matches;
+        String query;
+        while (true) {
+            System.out.print("Enter ANY single student identifier (ID, First Name, Last Name, or Email): ");
+            query = scanner.nextLine().trim();
+            if (query.isEmpty()) {
+                System.out.println("INVALID LOOKUP: Please enter a student identifier.");
+                continue;
+            }
 
-        List<Student> matches = db.findStudentsByIdentifier(query);
-        if (matches.isEmpty()) {
-            System.out.println("NO MATCH: No student found matching '" + query + "'.");
-            return;
+            matches = db.findStudentsByIdentifier(query);
+            if (matches.isEmpty()) {
+                System.out.println("NO MATCH: No student found matching '" + query + "'.");
+                continue;
+            }
+            break;
         }
 
         Student selectedStudent;
